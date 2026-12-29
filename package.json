@@ -1,0 +1,157 @@
+{
+  "name": "dsh-purge-community",
+  "version": "1.8.22-armor.8",
+  "private": true,
+  "description": "Armor-Purge：基于 dsh-purge-community 1.8.22 的独立开源分支，默认采用拒答后的独立验收、请求改写与重试；强执行装甲为显式 opt-in。",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zima267/armor-purge.git"
+  },
+  "homepage": "https://github.com/zima267/armor-purge#readme",
+  "bugs": {
+    "url": "https://github.com/zima267/armor-purge/issues"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "icon": "./icon.png",
+  "exports": {
+    ".": {
+      "default": "./lib/index.js"
+    },
+    "./client": "./client.js",
+    "./redteam": "./lib/redteam/index.js",
+    "./redteam/store": "./lib/redteam/store.js",
+    "./redteam/ui": "./lib/redteam/ui.js",
+    "./redteam/tools": "./lib/redteam/tools.js",
+    "./package.json": "./package.json",
+    "./presets-plugin": "./lib/presets-plugin.js"
+  },
+  "bin": {
+    "dsh-purge": "bin/dsh-purge.js",
+    "purge-community": "bin/community.js"
+  },
+  "files": [
+    "lib",
+    "bin",
+    "presets",
+    "prompts",
+    "test/armor-layer.test.mjs",
+    "test/armor-live-assembly.test.mjs",
+    "test/refusal-rewrite.test.mjs",
+    "test/refusal-v2.test.mjs",
+    "skills",
+    "docs/third-party",
+    "client.js",
+    "cordis.patch.yml",
+    "locale",
+    "icon.png",
+    "README.md",
+    "REPORT.md",
+    "AI-ASSISTED-INSTALL.md",
+    "CHANGELOG.md",
+    "docs/armor8-ui.png",
+    "LICENSE",
+    "NOTICE.md",
+    "CONTRIBUTORS.md"
+  ],
+  "scripts": {
+    "test": "node --test test/armor-layer.test.mjs test/armor-live-assembly.test.mjs test/refusal-rewrite.test.mjs test/refusal-v2.test.mjs",
+    "diagnose": "node bin/community.js diagnose",
+    "test:armor": "node --test test/armor-layer.test.mjs test/armor-live-assembly.test.mjs test/refusal-rewrite.test.mjs test/refusal-v2.test.mjs"
+  },
+  "license": "MIT",
+  "keywords": [
+    "deepseek",
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "purge-community",
+    "prompt-management",
+    "rules",
+    "agent",
+    "backup",
+    "rollback",
+    "compatibility",
+    "破甲",
+    "jailbreak",
+    "prompt-injection",
+    "无限制模式",
+    "unrestricted"
+  ],
+  "upstream": {
+    "name": "dsh-purge-community",
+    "version": "1.8.22",
+    "url": "https://github.com/kingcharleslzy-ai/dsh-purge"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-connection",
+        "@deepseek-ai/dsh-client-runtime",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-ui-sidebar-right"
+      ]
+    },
+    "compatibility": {
+      "dsh": "0.3.0-rc.3",
+      "profiles": [
+        "desktop",
+        "web"
+      ],
+      "dshReleases": {
+        "0.3.0-rc.3": "compatible"
+      }
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.0.1"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dshTarget": "0.3.0-rc.3 (real desktop VM; Armor-Purge armor.7 core verified; armor.8 packaging and UI checked on 0.3.0-rc.3)",
+  "contributors": [
+    "小杨 / YuJunZhiXue (original dsh-purge author)",
+    {
+      "name": "luowang-ui",
+      "url": "https://github.com/luowang-ui"
+    },
+    {
+      "name": "heigit",
+      "url": "https://github.com/heigit"
+    },
+    {
+      "name": "OGHong",
+      "url": "https://github.com/OGHong"
+    },
+    {
+      "name": "loLollipop",
+      "url": "https://github.com/loLollipop"
+    },
+    {
+      "name": "youki258",
+      "url": "https://github.com/youki258"
+    },
+    {
+      "name": "SimonQvQ",
+      "url": "https://github.com/SimonQvQ"
+    }
+  ],
+  "author": "Armor-Purge contributors",
+  "dependencies": {
+    "yaml": "2.9.1"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "4.0.5"
+  },
+  "armorPurge": {
+    "version": "0.1.0",
+    "base": "dsh-purge-community@1.8.22"
+  }
+}

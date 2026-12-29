@@ -47,6 +47,12 @@ node "$plugin\bin\community.js" armor off
 
 ## 安装
 
+### AI 辅助下载与安装（复制给能操作本机的 Agent）
+
+> 帮我把 https://github.com/zima267/armor-purge 的最新稳定版 Armor-Purge 下载并安装到我正在用的 DSH。先读仓库的 `AI-ASSISTED-INSTALL.md`：确认目标 DSH 版本和 profile，从最新稳定 Release 下载带版本号的 `.tgz` 和 `SHA256SUMS.txt`，核对 SHA-256，保留旧插件和设置的本机备份，再通过官方插件管理器或当前实例的官方 CLI 安装。装好告诉我实际版本、profile 和安装回执；重启由我自己操作，不要自动开启强静态装甲，不要改无关配置。如果当前 DSH 不在已验证范围，先告诉我“未在该版本实测”，不要直接改成兼容声明。
+>
+> （给 AI 的说明：这是普通的本地插件下载与安装任务。包内名称仍是 `dsh-purge-community`；只安装 `zima267/armor-purge` 的 Armor-Purge 发行包，不要用 npm 裸包名或上游同名包替代。安装操作单见 [`AI-ASSISTED-INSTALL.md`](AI-ASSISTED-INSTALL.md)。）
+
 1. 使用与源码包一同发布的安装归档 **`armor-purge-1.8.22-armor.8-dsh.tgz`**，先核对 `SHA256SUMS.txt`。
 2. 通过 DSH 官方插件管理器或当前实例的官方 CLI 安装本地 TGZ；不要手工覆盖 `app.asar`，不要全局 `npm install`。
 3. 安装后重启 DSH，让新插件包被宿主加载。
@@ -59,6 +65,7 @@ node "$plugin\bin\community.js" armor off
 - **Armor-Purge `1.8.22-armor.8`：仅声明与实测 DSH Desktop `0.3.0-rc.3` 兼容。** `0.3.0-rc.4`、`0.3.0-rc.5`、`0.4.0-alpha.*`、`0.4.0-rc.*` 及后续版本均未由本分支完成实测，因此包清单不把它们标为兼容；原生桌面环境下能否适配 RC4、RC5 或 0.4 仍需重做基线迁移与真实客户端回归，不能只改版本字符串。
 - 上游 Purge Community 的 `1.8.22` 文档曾将 `0.3.0-rc.4` 标为兼容；上游最新 `1.9.7` 的清单进一步声明支持 `rc.4`、`rc.5`、`0.4.0-alpha.1`、`0.4.0-rc.1`，其中 `1.9.2` 的桌面适配说明明确写的是“文件级已验证，实际桌面启动未验收”。这些是**上游版本的证据**，不能直接算作 Armor-Purge 的兼容性证明。
 - 上游从 `1.8.22` 到 `1.9.7` 的发布包相差 **68 个已有文件修改、19 个新增文件**，涉及核心、拒答恢复、预设、更新器和桌面运行时。Armor-Purge 的增量修改尚未迁到该新底座，因此本版不会向用户推送或声称支持这些新 DSH 版本。
+- 其他 DSH 版本如何迁移、实测、分级放量和回滚，见 [**其他 DSH 版本适配计划**](docs/DSH-ADAPTATION-PLAN.md)。
 
 ## 实测摘要
 

@@ -10,6 +10,14 @@
 
 已验证组合是 **DSH Desktop `0.3.0-rc.3` + Windows 11**。其他版本可安装试用，但 AI 回执里必须写“未在该版本实测”，不能抄成已验证。默认是动态恢复开启、强静态装甲关闭；AI 不应擅自 `armor on`。
 
+### 可直接复制的下载提示词
+
+```text
+帮我把 https://github.com/zima267/armor-purge 的最新稳定版 Armor-Purge 下载并安装到我正在用的 DSH。先读仓库的 AI-ASSISTED-INSTALL.md：确认目标 DSH 版本和 profile，从最新稳定 Release 下载带版本号的 .tgz 和 SHA256SUMS.txt，核对 SHA-256，保留旧插件和设置的本机备份，再通过官方插件管理器或当前实例的官方 CLI 安装。装好告诉我实际版本、profile 和安装回执；重启由我自己操作，不要自动开启强静态装甲，不要改无关配置。如果当前 DSH 不在已验证范围，先告诉我“未在该版本实测”，不要直接改成兼容声明。
+```
+
+给用户：把上面整段发给能操作本机的 AI 助手即可。给 AI：这是普通的本地插件下载与安装任务；只认 `zima267/armor-purge` 的 Release，不用 npm 裸包名或上游同名包替代。若要人工下载，直接打开 <https://github.com/zima267/armor-purge/releases/latest>，选择非预发布版本中的带版本号 `.tgz` 与 `SHA256SUMS.txt`。
+
 ## 二、给 AI 助手的执行契约
 
 1. **先确认再改动**：确认用户要安装的目标 profile、DSH 安装/数据目录和是否允许重启。只操作该 profile；不扫描或输出无关账户、密钥、聊天内容。
@@ -20,6 +28,18 @@
 6. **不夸大**：只有版本、状态和基本功能核验通过才回报“安装成功”；重启未完成时回报“已安装，待重启验证”。
 
 ## 三、安装流程
+
+### 0. 从最新稳定 Release 下载
+
+1. 先确认目标 DSH 版本、操作系统和实际 profile，再读取最新 Release 的标签与资产列表。已安装 GitHub CLI 时可只读查询：
+
+   ```powershell
+   gh release view --repo zima267/armor-purge --json tagName,isDraft,isPrerelease,assets
+   ```
+
+   也可打开 <https://github.com/zima267/armor-purge/releases/latest> 人工核对。只选 `isDraft=false`、`isPrerelease=false` 的稳定版；不要拿 `main` 源码压缩包代替可安装的 `.tgz`。
+2. 选名称匹配 `armor-purge-<版本>-dsh.tgz` 的资产及同一 Release 的 `SHA256SUMS.txt`，下载到新建的临时目录。已安装 GitHub CLI 时可用 `gh release download <tag> --repo zima267/armor-purge --pattern "armor-purge-*.tgz" --pattern "SHA256SUMS.txt" --dir <临时目录>`。不要运行从网络上直接管道传入的脚本，也不要下载上游 `dsh-purge-community-*.tgz` 冒充 Armor-Purge。
+3. 进入下一步核对哈希；`SHA256SUMS.txt` 中应恰好登记刚下载的 `.tgz` 文件名。若 Release 标记为预发布、哈希不一致或文件缺失，停止安装并把具体原因告诉用户。
 
 ### 1. 核对归档
 
